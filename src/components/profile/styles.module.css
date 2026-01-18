@@ -1,0 +1,15 @@
+.profile {
+  padding: 40px;
+  background: #f4f6f8;
+  border-radius: 8px;
+  text-align: center;
+}
+
+button {
+  padding: 10px 20px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
