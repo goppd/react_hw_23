@@ -1,7 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit'
 
+const tokenFromStorage = localStorage.getItem('token')
+
 const initialState = {
-  isAuth: !!localStorage.getItem('token'),
+  user: tokenFromStorage ? { email: 'test@test.com' } : null,
+  token: tokenFromStorage,
+  isAuth: !!tokenFromStorage,
 }
 
 const authSlice = createSlice({
@@ -9,11 +13,20 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     login(state) {
+      const fakeToken = 'fake-jwt-token'
+
+      state.token = fakeToken
+      state.user = { email: 'test@test.com' }
       state.isAuth = true
-      localStorage.setItem('token', 'fake-token')
+
+      localStorage.setItem('token', fakeToken)
     },
+
     logout(state) {
+      state.user = null
+      state.token = null
       state.isAuth = false
+
       localStorage.removeItem('token')
     },
   },

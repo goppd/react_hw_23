@@ -14,7 +14,6 @@ function Login() {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    // простая проверка (для задания достаточно)
     if (!email || !password) {
       alert('Enter email and password')
       return
